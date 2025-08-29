@@ -9,17 +9,13 @@ function ListesPages ({data, setData}) {
         setForm ({...form, [e.target.name]: e.target.value})
     }
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
-
-        if (!form.nom) return alert('Veuillez entrer un nom')
-        if (!form.prenom) return alert('Veuillez entrer un prenom')
-        if (!form.age) return alert('Veuillez entrer un age')
-        if (!form.email) return alert('Veuillez entrer un email')
-        if (!form.filiere) return alert('Veuillez selectionner une filiere')
-        if (!form.specialite) return alert('Veuillez selectionner une specialite')
-        setData ([...data, {id:Date.now(), ...form}])
-        setForm ({nom:"", prenom:"", age:"", email:"", filiere:"", specialite:""})
+    
+    const handleUpdate = () => {
+        setData(data.map(item =>
+            item.id === editId ? { ...item, ...form } : item
+        ));
+        setEditId(null);
+        setForm({nom:"", prenom:"", age:"", email:"", filiere:"", specialite:""});
     }
 
     const handleEdit = (id) => {
@@ -61,6 +57,8 @@ function ListesPages ({data, setData}) {
                     {data.map((item) =>
                         editId === item.id ? (
                             <tr key={item.id}>
+                                <td>{item.id}</td>
+
                                 <td>
                                     <input type="text" name="nom" value={form.nom} onChange={handleChange} className="form-control"/>
                                 </td>
@@ -85,8 +83,23 @@ function ListesPages ({data, setData}) {
                                     </select>
                                 </td>
 
-                                <td>
-                                    <button type="submit" className="btn btn-success btn-sm me-2" onClick={handleSubmit}>Enregistrer</button>
+                                <div className="mb-3">
+                                    <select className="form-select" name="specialite" value={form.specialite} onChange={handleChange}>
+                                        <option value={""}>Selectionnez une specialite</option>
+                                        <option value={"AL"}>AL</option>
+                                        <option value={"SRC"}>SRC</option>
+                                        <option value={"SI"}>SI</option>
+                                        <option value={"Management"}>Management</option>
+                                        <option value={"Marketing"}>Marketing</option>
+                                        <option value={"Logistique"}>Logistique</option>
+                                        <option value={"Droit"}>Droit</option>
+                                        <option value={"Gestion"}>Gestion</option>
+                                    </select>
+                                </div>
+
+
+                                <td style={{ width: "200px" }} className="d-flex gap-2">
+                                    <button type="submit" className="btn btn-success btn-sm me-2" onClick={handleUpdate}>Enregistrer</button>
 
                                     <button type="button" className="btn btn-danger btn-sm" onClick={handleCancel}>Annuler</button>
                                 </td>

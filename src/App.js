@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 import FormPages from './pages/FormPages';
@@ -6,7 +6,17 @@ import ListesPages from './pages/ListesPages';
 
 function App() {
 
-  const [data, setData] = useState([])
+  const [data, setData] = useState(() => {
+     // Charger depuis localStorage au premier rendu
+    const saved = localStorage.getItem('data')
+    return saved ? JSON.parse(saved) : []
+  })
+
+  useEffect(() => {
+    // Sauvegarder dans localStorage à chaque changement
+    localStorage.setItem('data', JSON.stringify(data))
+  }, [data])
+    
   return (
     <Router>
       <nav className="navbar navbar-expand-lg navbar-light bg-light px-3">
