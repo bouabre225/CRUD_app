@@ -1,7 +1,7 @@
 import { useState } from "react"
 
 function FormPages ({data, setData}){
-    const [form, setForm] = useState ({nom:"", prenom:"", age:"", email:"", filiere:""})
+    const [form, setForm] = useState ({nom:"", prenom:"", age:"", email:"", filiere:"", specialite:""})
 
     const handleChange = (e) => {
         setForm ({...form, [e.target.name]: e.target.value})
@@ -15,8 +15,9 @@ function FormPages ({data, setData}){
         if (!form.age) return alert('Veuillez entrer un age')
         if (!form.email) return alert('Veuillez entrer un email')
         if (!form.filiere) return alert('Veuillez selectionner une filiere')
+        if (!form.specialite) return alert('Veuillez selectionner une specialite')
         setData ([...data, {id:Date.now(), ...form}])
-        setForm ({nom:"", prenom:"", age:"", email:"", filiere:""})
+        setForm ({nom:"", prenom:"", age:"", email:"", filiere:"", specialite:""})
     } 
     return (
         <div className="container vstack gap-2 my-5">
@@ -48,8 +49,8 @@ function FormPages ({data, setData}){
                 </div>
                 {form.filiere && 
                     <div className="col">
-                        <select className="form-select" name="filiere" value={form.filiere} onChange={handleChange}>
-                            <option value={""}>Selectionnez une filiere</option>
+                        <select className="form-select" name="specialite" value={form.specialite} onChange={handleChange}>
+                            <option value={""}>Selectionnez une specialite</option>
                             <option value={"AL"}>AL</option>
                             <option value={"SRC"}>SRC</option>
                             <option value={"SI"}>SI</option>
